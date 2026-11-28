@@ -42,6 +42,8 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -176,12 +178,26 @@ fun MainScreen(
 
         ) { padding ->
 
+            val pullToRefreshState = rememberPullToRefreshState()
+
+
+
             PullToRefreshBox(
                 isRefreshing = isRefreshing,
                 onRefresh = { viewModel.refrescar() },
+                state = pullToRefreshState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
+                    .padding(padding),
+                indicator = {
+                    PullToRefreshDefaults.Indicator(
+                        state = pullToRefreshState,
+                        isRefreshing = isRefreshing,
+                        containerColor = MaterialTheme.colorScheme.surface, // mismo color que tus Cards
+                        color = MaterialTheme.colorScheme.primary ,
+                        modifier = Modifier.align(Alignment.TopCenter)
+                    )
+                }
             ) {
                 Column(
                     modifier = Modifier
@@ -189,9 +205,45 @@ fun MainScreen(
                         .padding(horizontal = 16.dp)
                 ) {
 
+                    // NUEVO: banner propio, con el color de fondo de tu app
+                    AnimatedVisibility(
+                        visible = isRefreshing,
+                        enter = fadeIn(),
+                        exit = fadeOut()
+                    ) {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Text(
+                                    "Actualizando gastos...",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(if (isRefreshing) 12.dp else 0.dp))
+
                     Spacer(Modifier.height(16.dp))
                     DividerConPunto()
                     Spacer(Modifier.height(16.dp))
+
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
