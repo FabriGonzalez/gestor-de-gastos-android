@@ -51,7 +51,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import java.util.Locale
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -267,7 +266,7 @@ fun MainScreen(
                                 )
 
                                 Text(
-                                    "$${formatCentavos(gastos.sumOf { it.montoCentavos }, Locale.getDefault())}",
+                                    "$${formatCentavos(gastos.sumOf { it.montoCentavos })}",
                                     style = MaterialTheme.typography.headlineMedium,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.primary
@@ -606,7 +605,7 @@ fun GastoItem(
 
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = "$${formatCentavos(gasto.montoCentavos, Locale.getDefault())}",
+                        text = "$${formatCentavos(gasto.montoCentavos)}",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
