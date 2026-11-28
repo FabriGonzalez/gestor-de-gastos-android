@@ -61,6 +61,8 @@ import androidx.compose.ui.window.Dialog
 import com.example.gestordegastos.domain.model.Categoria
 import com.example.gestordegastos.domain.model.Persona
 import com.example.gestordegastos.ui.components.AppTopBar
+import com.example.gestordegastos.ui.theme.OnPersonaColor
+import com.example.gestordegastos.ui.theme.PersonaColors
 import com.example.gestordegastos.utils.formatearFechaRelativa
 import com.example.gestordegastos.utils.formatCentavos
 import com.example.gestordegastos.utils.parseMonedaToCentavos
@@ -491,6 +493,7 @@ fun MainScreen(
 
             AlertDialog(
                 onDismissRequest = { gastoAEliminar = null },
+                containerColor = MaterialTheme.colorScheme.surface,
                 title = {
                     Text(
                         "Confirmar eliminación",
@@ -920,7 +923,7 @@ fun AgregarGastoDialog(
                                         if (seleccionado) personaColor else cs.surfaceVariant
 
                                     val iconColor =
-                                        if (seleccionado) Color.White else cs.onSurfaceVariant
+                                        if (seleccionado) OnPersonaColor else cs.onSurfaceVariant
 
                                     Box(
                                         modifier = Modifier
@@ -1222,7 +1225,7 @@ fun EditarGastoDialog(
                                         if (seleccionado) personaColor else cs.surfaceVariant
 
                                     val iconColor =
-                                        if (seleccionado) Color.White else cs.onSurfaceVariant
+                                        if (seleccionado) OnPersonaColor else cs.onSurfaceVariant
 
                                     Box(
                                         modifier = Modifier
@@ -1296,25 +1299,7 @@ private fun obtenerNombre(
 }
 
 fun personaColorFromId(id: Any): Color {
-    val colors = listOf(
-        Color(0xFF60A5FA),
-        Color(0xFF9800C2),
-        Color(0xFFFBBF24),
-        Color(0xFFF87171),
-        Color(0xFFA78BFA),
-        Color(0xFFFB7185),
-        Color(0xFF34D399),
-        Color(0xFFFF9F43),
-        Color(0xFF00CEC9),
-        Color(0xFFE17055),
-        Color(0xFF6C5CE7),
-        Color(0xFF00B894),
-        Color(0xFFED4C67),
-        Color(0xFF05A8AA),
-        Color(0xFFF368E0),
-        Color(0xFF1ABC9C)
-    )
-    return colors[id.hashCode().absoluteValue % colors.size]
+    return PersonaColors[id.hashCode().absoluteValue % PersonaColors.size]
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

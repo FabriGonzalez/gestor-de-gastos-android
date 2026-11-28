@@ -5,6 +5,7 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.gestordegastos.ui.theme.*
 
 enum class Categoria(
     val icono: ImageVector,
@@ -12,55 +13,55 @@ enum class Categoria(
 ) {
     SUPERMERCADO(
         icono = Icons.Outlined.ShoppingCart,
-        color = Color(0xFF3CD02B)
+        color = CategoriaSupermercadoColor
     ),
     COMIDA(
         icono = Icons.Outlined.Restaurant,
-        color = Color(0xFFFFC312)
+        color = CategoriaComidaColor
     ),
     KIOSCO(
         icono = Icons.Outlined.Store,
-        color = Color(0xFFFF9F1A)
+        color = CategoriaKioscoColor
     ),
     AGUA(
         icono = Icons.Outlined.WaterDrop,
-        color = Color(0xFF1E90FF)
+        color = CategoriaAguaColor
     ),
     CARNICERIA(
         icono = Icons.Outlined.SetMeal,
-        color = Color(0xFFFF4757)
+        color = CategoriaCarniceriaColor
     ),
     VERDULERIA(
         icono = Icons.Outlined.Spa,
-        color = Color(0xFF20BF6B)
+        color = CategoriaVerduleriaColor
     ),
     PANADERIA(
         icono = Icons.Outlined.BakeryDining,
-        color = Color(0xFFFFA502)
+        color = CategoriaPanaderiaColor
     ),
     PRESTAMO(
         icono = Icons.Outlined.Payments,
-        color = Color(0xFFBAE323)
+        color = CategoriaPrestamoColor
     ),
     TRANSPORTE(
         icono = Icons.Outlined.DirectionsCar,
-        color = Color(0xFF3742FA)
+        color = CategoriaTransporteColor
     ),
     VESTIMENTA(
         icono = Icons.Outlined.Checkroom,
-        color = Color(0xFF9B59B6)
+        color = CategoriaVestimentaColor
     ),
     GAS(
         icono = Icons.Outlined.PropaneTank,
-        color = Color(0xFFFF5722)
+        color = CategoriaGasColor
     ),
     LUZ(
         icono = Icons.Outlined.ElectricBolt,
-        color = Color(0xFFFFC107)
+        color = CategoriaLuzColor
     ),
     OTROS(
         icono = Icons.Outlined.ReceiptLong,
-        color = Color(0xFFE0E2E3)
+        color = CategoriaOtrosColor
     ),
 
 }
